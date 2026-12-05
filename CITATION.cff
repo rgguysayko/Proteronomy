@@ -1,9 +1,25 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper below."
+message: "If you use this work, please cite it as below."
+type: article
 title: "Proteronomy: The Science of the Laws of Before-and-After"
-authors:
-  - family-names: "Guysayko"
-    given-names: "R. G."
-    orcid: "https://orcid.org/0009-0007-8361-9683"
-doi: 10.5281/zenodo.23445534
+version: "2.0"
+doi: 10.5281/zenodo.24852070
+date-released: 2026-12-05
 license: CC-BY-4.0
+authors:
+  - family-names: Guysayko
+    given-names: R.G.
+    orcid: "https://orcid.org/0009-0007-8361-9683"
+repository-code: "https://github.com/rgguysayko/Proteronomy"
+url: "https://doi.org/10.5281/zenodo.24852070"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23445534
+    description: Concept DOI, resolves to the latest version of Proteronomy
+keywords:
+  - proteronomy
+  - temporal order
+  - consistency regimes
+  - partial orders
+  - branching time
+abstract: "Proteronomy is the proposed study of the general laws that any coherent system of before and after must obey, whatever the system is made of. This preprint gives a formal setting, five foundational questions, and a catalogue of five consistency regimes. It is not peer-reviewed."
