@@ -4,7 +4,7 @@
 
 **R.G. Guysayko** · ORCID: [0009-0007-8361-9683](https://orcid.org/0009-0007-8361-9683)
 
-This appendix is part of *Proteronomy*, preprint v1.2. The PDF version is archived on Zenodo (all-versions DOI: [10.5281/zenodo.23445534](https://doi.org/10.5281/zenodo.23445534)).
+This appendix is part of *Proteronomy*, preprint v2.0 (December 2026). The PDF is archived on Zenodo (this version: [10.5281/zenodo.24852070](https://doi.org/10.5281/zenodo.24852070); all versions: [10.5281/zenodo.23445534](https://doi.org/10.5281/zenodo.23445534)). The numerical check in Corollary A.1 is reproduced by `check_anticipatory_kernel.py` in [`zenodo-v2.0/`](../zenodo-v2.0/). This text supersedes the Appendix A text of preprint v1.2. The results have not been peer reviewed.
 
 ---
 
@@ -38,15 +38,10 @@ Throughout, $T = t_c - t_0$, and $t_c$ denotes the blow-up time of the classical
 
 ## A.3 The Proteronomic precedence kernel
 
-Define the kernel:
+For $t < t_c$ define the kernel:
 
 ```math
-P(t, t_c) =
-\begin{cases}
-\exp\!\left(-\dfrac{\alpha}{t_c - t}\right), & t < t_c \\[2mm]
-0, & t \ge t_c
-\end{cases}
-\qquad \text{(3)}
+P(t, t_c) = \exp\!\left(-\frac{\alpha}{t_c - t}\right), \qquad P = 0 \ \text{for}\ t \ge t_c \qquad \text{(3)}
 ```
 
 where $\alpha > 0$ is the anticipatory sensitivity, measured in units of time. Its properties are:
@@ -68,7 +63,7 @@ Including the kernel and a separate adaptation term $\Omega$, the rate equation 
 
 Here $\Omega(N, t) \ge 0$ is a continuous adaptation function for all other responses (cultural shifts, technological efficiency, policy changes). We consider times while $N$ remains positive.
 
-### Proposition 1 ($\Omega = 0$)
+### Proposition A.1 ($\Omega = 0$)
 
 Let $I_\infty$ be the total area under the kernel:
 
@@ -82,15 +77,15 @@ where $E_1$ is the exponential integral. Then:
 N(t)^{1-p} = N_0^{1-p} - (p-1)\,k \int_{t_0}^{t} P(s, t_c)\,ds \qquad \text{(5)}
 ```
 
-and $N(t)$ stays finite on $[t_0, t_c)$, with a finite limit as $t \to t_c^-$, **if and only if**:
+and $N(t)$ stays finite on $[t_0, t_c]$, with a finite limit as $t \to t_c^-$, **if and only if**:
 
 ```math
 (p-1)\,k\,I_\infty < N_0^{1-p} \qquad \text{(6)}
 ```
 
-*Proof.* Separate variables: $N^{-p}\,dN = k\,P\,dt$, and integrate to get (5). $N$ blows up exactly when the right-hand side of (5) reaches zero. That side decreases with $t$ and has the finite value $N_0^{1-p} - (p-1)\,k\,I_\infty$ at $t_c$, so it stays positive up to and including $t_c$ exactly when (6) holds. The closed form of $I_\infty$ follows by substituting $u = t_c - s$ and integrating by parts. Q.E.D.
+*Proof.* Separate variables: $N^{-p}\,dN = k\,P\,dt$, and integrate to get (5). $N$ blows up exactly when the right-hand side of (5) reaches zero. That side decreases with $t$ and has the finite value $N_0^{1-p} - (p-1)\,k\,I_\infty$ at $t_c$, so it stays positive on $[t_0, t_c)$ exactly when (6) holds. The closed form of $I_\infty$ follows by substituting $u = t_c - s$ and differentiating $u\,e^{-\alpha/u} - \alpha\,E_1(\alpha/u)$. Q.E.D.
 
-### Corollary 1 (the Proteronomic result)
+### Corollary A.1 (the Proteronomic result)
 
 Since $t_c$ is the classical blow-up time, $(p-1)\,k\,T\,N_0^{p-1} = 1$, so condition (6) is equivalent to $I_\infty < T$. Because $P < 1$, we always have $I_\infty = T - \int_{t_0}^{t_c} (1-P)\,ds < T$. Hence **for every $\alpha > 0$ the singularity at $t_c$ is prevented**, and the population approaches the finite value:
 
@@ -103,9 +98,9 @@ Two limits confirm the formula:
 - As $\alpha \to 0$, $I_\infty \to T$ and $N_c \to \infty$: the classical singularity is recovered.
 - As $\alpha \to \infty$, $I_\infty \to 0$ and $N_c \to N_0$: growth is fully suppressed.
 
-A numerical integration of (4) with $\Omega = 0$, $p = 2$, $\alpha = 0.3$ agrees with (7) to nine digits.
+A numerical integration of (4) with $\Omega = 0$, $p = 2$, $k = 1$, $N_0 = 1$, $t_0 = 0$ (so $T = 1$) and $\alpha = 0.3$ gives $N_c = 1.883647916513$, agreeing with (7) to better than twelve digits. The code (`check_anticipatory_kernel.py`) is archived with the Zenodo record and asserts the agreement.
 
-### Corollary 2 (adaptation)
+### Corollary A.2 (adaptation)
 
 With $\Omega \ge 0$, equation (4) gives $dN/dt \le k\,N^{p}\,P$, so by the standard comparison principle $N(t)$ never exceeds the $\Omega = 0$ solution. Adaptation can therefore only lower the ceiling: $N(t) \le N_c$ on $[t_0, t_c)$.
 
@@ -123,9 +118,10 @@ With $\Omega \ge 0$, equation (4) gives $dN/dt \le k\,N^{p}\,P$, so by the stand
 
 ## A.6 Limitations and relation to prior work
 
-- **The guarantee is easy to obtain.** Corollary 1 holds for any damping factor with $0 \le P \le 1$ that is below 1 over some stretch of time. The exponential form is chosen for smoothness, not necessity. The scientific content therefore lies in justifying a particular $P$ and measuring $\alpha$, which this appendix does not do.
+- **The guarantee is easy to obtain.** Corollary A.1 holds for any damping factor with $0 \le P \le 1$ that is below 1 over some stretch of time. The exponential form is chosen for smoothness, not necessity. The scientific content therefore lies in justifying a particular $P$ and measuring $\alpha$, which this appendix does not do.
 - **$t_c$ is taken as given.** In a real system the projected date itself moves as the system responds. Treating this as a fixed-point problem is left to future work.
 - **No empirical validation.** World population growth has already slowed relative to the hyperbolic curve since the 1960s, so the model should be tested against data rather than assumed.
+- **Note on the date (added December 2026).** The date 13 November 2026 has now passed, and world population remains finite. This is consistent with the anticipatory mechanism but does not validate it: other mechanisms, such as demographic transition and falling fertility, also explain the departure from the hyperbolic fit, and $\alpha$ remains unestimated.
 - **Related ideas.** Anticipatory systems [2]; self-fulfilling and self-defeating predictions [3, 4]; the Lucas critique [5]; finite-time singularities in complex systems [6]; hyperbolic population models [7]. What is added here is an explicit feedback factor from the projected boundary inside a hyperbolic growth law, with exact conditions for when blow-up is avoided.
 
 ---
